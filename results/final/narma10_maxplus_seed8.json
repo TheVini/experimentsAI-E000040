@@ -1,0 +1,17 @@
+{
+ "task": "narma10",
+ "arm": "maxplus",
+ "seed": 8,
+ "data_seed": 108,
+ "cfg": {
+  "wscale": 0.3413548066659953,
+  "in_scale": 0.07824135613389602,
+  "leak": 0.23037661114547964,
+  "ridge": 3.18252701007771e-06
+ },
+ "val_nrmse": 0.6985313185462981,
+ "test_nrmse": 0.6585194159082561,
+ "train_seconds": 0.6473601670004427,
+ "params": 301,
+ "diverged": false
+}

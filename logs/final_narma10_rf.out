@@ -1,0 +1,10 @@
+narma10 rf 0 {'val_nrmse': 0.27619536497581204, 'test_nrmse': 0.2694837737946809, 'train_seconds': 0.12045504301204346, 'params': 301, 'diverged': False}
+narma10 rf 1 {'val_nrmse': 0.3029622330176969, 'test_nrmse': 0.289086756060578, 'train_seconds': 0.061389517999487, 'params': 301, 'diverged': False}
+narma10 rf 2 {'val_nrmse': 0.2582606859270071, 'test_nrmse': 0.27982696966617315, 'train_seconds': 0.05779013299616054, 'params': 301, 'diverged': False}
+narma10 rf 3 {'val_nrmse': 0.29170752023948554, 'test_nrmse': 0.2783956720658019, 'train_seconds': 0.07286561200453434, 'params': 301, 'diverged': False}
+narma10 rf 4 {'val_nrmse': 0.29625602457568934, 'test_nrmse': 0.2790069265689044, 'train_seconds': 0.06106228299904615, 'params': 301, 'diverged': False}
+narma10 rf 5 {'val_nrmse': 0.2581090581190575, 'test_nrmse': 0.2737922029523186, 'train_seconds': 0.06034289101080503, 'params': 301, 'diverged': False}
+narma10 rf 6 {'val_nrmse': 0.282780109966274, 'test_nrmse': 0.26814101370176424, 'train_seconds': 0.06441353500122204, 'params': 301, 'diverged': False}
+narma10 rf 7 {'val_nrmse': 0.2583865534672481, 'test_nrmse': 0.25238121928918456, 'train_seconds': 0.061092830990673974, 'params': 301, 'diverged': False}
+narma10 rf 8 {'val_nrmse': 0.27414953947999315, 'test_nrmse': 0.2619783362469462, 'train_seconds': 0.06171107401314657, 'params': 301, 'diverged': False}
+narma10 rf 9 {'val_nrmse': 0.2824589191543249, 'test_nrmse': 0.27815751561817165, 'train_seconds': 0.05826646200148389, 'params': 301, 'diverged': False}

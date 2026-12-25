@@ -1,0 +1,171 @@
+id: E000040
+title: Max-plus reservoir against tanh, ReLU and random-feature baselines on NARMA-10 and Mackey-Glass
+slug: maxplus-reservoir
+status: concluded
+derived_from: E000018
+techniques:
+- max-plus (tropical) reservoir
+- echo state network
+- ReLU reservoir
+- random features
+- NARMA-10
+- Mackey-Glass
+- independent tuning draws
+- equivalence testing (TOST)
+references:
+- title: 'Reservoir Computing Benchmarks: a tutorial review and critique (arXiv:2405.06561), found in the 2026-12-25 search'
+  url: https://arxiv.org/abs/2405.06561
+  reason: NARMA-10 as benchmark; emphasis on polynomial algebra; no max-plus reservoir
+- title: Tuning the activation function to optimize the forecast horizon of a reservoir computer (arXiv:2312.13151), found
+    in the 2026-12-25 search
+  url: https://arxiv.org/abs/2312.13151
+  reason: activation choice in ESNs is little explored; tanh is the default
+- title: Comparison of ten activation functions in echo state networks (arXiv:1905.09419), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/1905.09419
+  reason: activation shape matters on Mackey-Glass; no max-plus
+- title: E000018-r2 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000018-r2
+  reason: 'parent: the reservoir code and the protocol'
+fields:
+- reservoir computing
+- recurrent networks
+hypothesis:
+  h1: A leaky max-plus reservoir of 300 units with a ridge readout differs in test nRMSE from a leaky tanh reservoir of 300
+    units by at least 10% on at least one of NARMA-10 and Mackey-Glass (horizon 40), each arm tuned with 12 independent trials
+    of 3 tuning seeds and 10 final seeds, each on a newly generated sequence (two-sided Welch on log nRMSE, Holm over 2).
+  h0: Each ratio is equivalent within +-10% (TOST, alpha 0.05); comparisons that are neither a difference nor equivalent are
+    reported as inconclusive.
+  preregistered_on: '2026-12-25'
+  preregistered_commit: 25993ec
+keywords:
+- max-plus
+- reservoir computing
+- NARMA-10
+- Mackey-Glass
+pros:
+- 'Pre-registered equal-budget comparison with 10 seeds, each on its own generated sequence, and independent 12-trial tuning
+  per arm and task: the max-plus reservoir loses clearly to tanh (ratios 1.503 and 1.724, Holm p < 0.0001), so the answer
+  does not depend on a lucky seed'
+- 'The random-feature control shows what NARMA-10 measures: a non-recurrent tanh expansion of the last inputs beats every
+  reservoir on NARMA-10 (median 0.276 against 0.447 for tanh), while on Mackey-Glass it is the worst arm (0.0120 against 0.0053
+  for tanh)'
+- 0 of 80 final runs and 0 of 96 tuning trials diverged; the whole experiment (96 tuning trials of 3 seeds and 80 final runs)
+  ran on CPU in about one minute of wall time, so it is cheap to extend
+cons:
+- Only one max-plus parametrization was tested (non-positive uniform edges with a linear input injection combined by max);
+  the best input scales (0.054 and 0.078) are at the lower edge of the range (0.05), so a different parametrization or a wider
+  range could change the ranking
+- Two synthetic tasks, one reservoir size (300 units), ridge readout; the benchmark critique found in the search says NARMA-10
+  mainly probes polynomial behaviour, which the random-feature control confirms
+- The tanh and ReLU best configurations also have edge values (ReLU NARMA-10 input scale 0.052 and spectral radius 1.30; random-feature
+  window 47 of at most 50), so every arm may be slightly under-tuned
+potential_benefits: 'Saves a direction: a max-plus reservoir of this form is not an alternative to tanh in software on these
+  tasks, and NARMA-10 results of reservoirs should always be read next to a delay-window random-feature baseline'
+conclusion: 'H1 is supported, in the opposite direction to the queue''s idea: the max-plus reservoir is worse than the tanh
+  reservoir on both tasks. The ratio of test nRMSE maxplus / tanh is 1.503 on NARMA-10 (95% CI [1.452, 1.556], Cohen''s d
+  +11.3, Holm p < 0.0001) and 1.724 on Mackey-Glass (CI [1.555, 1.913], d +4.95, Holm p < 0.0001); medians 0.673 against 0.447
+  and 0.0092 against 0.0053 (10 seeds, each on a newly generated sequence). Exploratory (uncorrected): a non-recurrent random-feature
+  baseline of the same size, built on a delay window of the last inputs, is the best arm on NARMA-10 (median 0.276, tanh /
+  rf ratio 1.64) and the worst on Mackey-Glass (0.0120, tanh / rf 0.44); the ReLU reservoir is worse than tanh on both tasks
+  (ratios 1.28 and 2.04), and max-plus is better than ReLU on Mackey-Glass (0.85, CI [0.75, 0.96]) and worse on NARMA-10 (1.17).
+  No run diverged. The best max-plus input scales (0.054 and 0.078) sit at the lower edge of the searched range (0.05), so
+  the max-plus arm may be under-tuned.'
+abstract: 'Max-plus (tropical) units are cheap piecewise-linear operations and we found no study of max-plus reservoirs. We
+  compare a leaky max-plus reservoir of 300 units with tanh and ReLU reservoirs of the same size and a non-recurrent random-feature
+  control, all with a ridge readout, on NARMA-10 and Mackey-Glass (12 independent tuning trials of 3 seeds per arm and task;
+  10 final seeds, each on a newly generated sequence). The max-plus reservoir is worse than tanh on both tasks: test nRMSE
+  ratio 1.50 on NARMA-10 (95% CI [1.45, 1.56]) and 1.72 on Mackey-Glass (CI [1.56, 1.91]), Holm p < 0.0001. The random-feature
+  control, without recurrence, is the best arm on NARMA-10 (0.276 against 0.447 for tanh) and the worst on Mackey-Glass. The
+  result concerns one max-plus parametrization and two synthetic tasks.'
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+concluded_on: '2026-12-25'
+findings:
+- id: F-146
+  kind: negative
+  statement: 'A leaky max-plus reservoir of 300 units (x <- (1-a)x + a max(max_j(W_ij + x_j), Win u), W_ij <= 0) with a ridge
+    readout has a higher test nRMSE than a leaky tanh reservoir of the same size: ratio 1.503 on NARMA-10 (95% CI [1.452,
+    1.556], Cohen''s d +11.3) and 1.724 on Mackey-Glass (CI [1.555, 1.913], d +4.95), Holm p < 0.0001 for both; 10 seeds each
+    on a newly generated sequence, 12 independent tuning trials of 3 seeds per arm and task.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-147
+  kind: mixed
+  statement: 'Exploratory (uncorrected): a non-recurrent random-feature baseline (300 tanh features of a delay window of the
+    last inputs, ridge readout) beats the tanh reservoir on NARMA-10 (median test nRMSE 0.276 against 0.447, tanh / rf ratio
+    1.64, CI [1.59, 1.69]) and loses to it on Mackey-Glass (0.0120 against 0.0053, ratio 0.44, CI [0.39, 0.49]): NARMA-10
+    does not need recurrence, Mackey-Glass at horizon 40 does.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-148
+  kind: negative
+  statement: 'Exploratory (uncorrected): the ReLU reservoir is worse than the tanh reservoir on NARMA-10 (ratio 1.284, CI
+    [1.249, 1.319]) and on Mackey-Glass (2.036, CI [1.785, 2.322]); the max-plus reservoir is 15% better than ReLU on Mackey-Glass
+    (0.847, CI [0.747, 0.960]) and 17% worse on NARMA-10 (1.171, CI [1.129, 1.215]), so piecewise-linear units trail tanh
+    on both tasks here.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 3.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-25 searches (snippet-level) found no paper on max-plus, tropical or morphological reservoirs; the
+        activation choice in echo state networks is described as little explored (2312.13151, 1905.09419): a combination not
+        found in a documented search, built from a known max-plus operation and a standard reservoir.'
+      E: 10 seeds per cell, each on a newly generated sequence, independent 12-trial tuning per arm and task; both confirmatory
+        comparisons are clear differences (ratios 1.503 and 1.724, d +11.3 and +4.95, Holm p < 0.0001) on two tasks, but both
+        tasks are synthetic and the max-plus input scales are at the edge of the tuned range.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit 25993ec); one-command script; no
+        download (synthetic data); 2 min 19 s of summed run time (about 1 min wall) on CPU; no clean-clone run and no third-party
+        reproduction.
+      T: 'TRL 3: laboratory comparison on synthetic benchmarks; no application.'
+      A: 'Practical gain: none from max-plus (it is worse than tanh); the usable result is the control: a delay-window random-feature
+        baseline beats reservoirs on NARMA-10, so reservoir claims on this task need that baseline.'
+      C: Reservoir computing and its benchmarks are an active topic (benchmark critiques and activation-function studies in
+        the searches); max-plus units are niche.
+    search_queries:
+    - max-plus tropical reservoir computing echo state network morphological nonlinearity NARMA
+    - reservoir computing activation function comparison tanh ReLU piecewise linear echo state network Mackey-Glass random
+      features baseline
+  last_commit:
+    date: '2026-12-25'
+    N: 3.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-25 searches (snippet-level) found no paper on max-plus, tropical or morphological reservoirs; the
+        activation choice in echo state networks is described as little explored (2312.13151, 1905.09419): a combination not
+        found in a documented search, built from a known max-plus operation and a standard reservoir.'
+      E: 10 seeds per cell, each on a newly generated sequence, independent 12-trial tuning per arm and task; both confirmatory
+        comparisons are clear differences (ratios 1.503 and 1.724, d +11.3 and +4.95, Holm p < 0.0001) on two tasks, but both
+        tasks are synthetic and the max-plus input scales are at the edge of the tuned range.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit 25993ec); one-command script; no
+        download (synthetic data); 2 min 19 s of summed run time (about 1 min wall) on CPU; no clean-clone run and no third-party
+        reproduction.
+      T: 'TRL 3: laboratory comparison on synthetic benchmarks; no application.'
+      A: 'Practical gain: none from max-plus (it is worse than tanh); the usable result is the control: a delay-window random-feature
+        baseline beats reservoirs on NARMA-10, so reservoir claims on this task need that baseline.'
+      C: Reservoir computing and its benchmarks are an active topic (benchmark critiques and activation-function studies in
+        the searches); max-plus units are niche.
+    search_queries:
+    - max-plus tropical reservoir computing echo state network morphological nonlinearity NARMA
+    - reservoir computing activation function comparison tanh ReLU piecewise linear echo state network Mackey-Glass random
+      features baseline

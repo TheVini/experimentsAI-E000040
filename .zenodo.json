@@ -1,0 +1,20 @@
+{
+  "title": "E000040: Max-plus reservoir against tanh, ReLU and random-feature baselines on NARMA-10 and Mackey-Glass",
+  "upload_type": "dataset",
+  "description": "Max-plus (tropical) units are cheap piecewise-linear operations and we found no study of max-plus reservoirs. We compare a leaky max-plus reservoir of 300 units with tanh and ReLU reservoirs of the same size and a non-recurrent random-feature control, all with a ridge readout, on NARMA-10 and Mackey-Glass (12 independent tuning trials of 3 seeds per arm and task; 10 final seeds, each on a newly generated sequence). The max-plus reservoir is worse than tanh on both tasks: test nRMSE ratio 1.50 on NARMA-10 (95% CI [1.45, 1.56]) and 1.72 on Mackey-Glass (CI [1.56, 1.91]), Holm p < 0.0001. The random-feature control, without recurrence, is the best arm on NARMA-10 (0.276 against 0.447 for tanh) and the worst on Mackey-Glass. The result concerns one max-plus parametrization and two synthetic tasks. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "max-plus",
+    "reservoir computing",
+    "NARMA-10",
+    "Mackey-Glass"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25"
+}

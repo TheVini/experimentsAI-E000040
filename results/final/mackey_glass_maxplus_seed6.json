@@ -1,0 +1,17 @@
+{
+ "task": "mackey_glass",
+ "arm": "maxplus",
+ "seed": 6,
+ "data_seed": 106,
+ "cfg": {
+  "wscale": 0.4207557338313531,
+  "in_scale": 0.05446468582237284,
+  "leak": 0.1600037128864391,
+  "ridge": 1.496128751218044e-09
+ },
+ "val_nrmse": 0.008216392183998838,
+ "test_nrmse": 0.008592852090629127,
+ "train_seconds": 0.7311539939983049,
+ "params": 301,
+ "diverged": false
+}

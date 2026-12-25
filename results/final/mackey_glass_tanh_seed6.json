@@ -1,0 +1,17 @@
+{
+ "task": "mackey_glass",
+ "arm": "tanh",
+ "seed": 6,
+ "data_seed": 106,
+ "cfg": {
+  "rho": 0.9326913696744588,
+  "in_scale": 0.6331968599892509,
+  "leak": 0.28240299317626927,
+  "ridge": 1.8706632733176558e-07
+ },
+ "val_nrmse": 0.005482295919186717,
+ "test_nrmse": 0.0052978101922134604,
+ "train_seconds": 0.25776789199153427,
+ "params": 301,
+ "diverged": false
+}

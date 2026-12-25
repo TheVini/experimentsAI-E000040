@@ -1,0 +1,10 @@
+mackey_glass relu 0 {'val_nrmse': 0.009786107063201144, 'test_nrmse': 0.008798757423940444, 'train_seconds': 0.3020582429890055, 'params': 301, 'diverged': False}
+mackey_glass relu 1 {'val_nrmse': 0.016060524823931173, 'test_nrmse': 0.014472965396141504, 'train_seconds': 0.24836517599760555, 'params': 301, 'diverged': False}
+mackey_glass relu 2 {'val_nrmse': 0.009207413819859782, 'test_nrmse': 0.009823433688924901, 'train_seconds': 0.2816196839994518, 'params': 301, 'diverged': False}
+mackey_glass relu 3 {'val_nrmse': 0.013212816283462657, 'test_nrmse': 0.012339960836365498, 'train_seconds': 0.2594036949885776, 'params': 301, 'diverged': False}
+mackey_glass relu 4 {'val_nrmse': 0.008915893307023574, 'test_nrmse': 0.010418106122823557, 'train_seconds': 0.26915707100124564, 'params': 301, 'diverged': False}
+mackey_glass relu 5 {'val_nrmse': 0.00922509890859886, 'test_nrmse': 0.009557344467613898, 'train_seconds': 0.23484191299939994, 'params': 301, 'diverged': False}
+mackey_glass relu 6 {'val_nrmse': 0.010588022981093223, 'test_nrmse': 0.010427419283157118, 'train_seconds': 0.27192635599931236, 'params': 301, 'diverged': False}
+mackey_glass relu 7 {'val_nrmse': 0.011266533143857421, 'test_nrmse': 0.011092758690846681, 'train_seconds': 0.27150228498794604, 'params': 301, 'diverged': False}
+mackey_glass relu 8 {'val_nrmse': 0.010739735678828017, 'test_nrmse': 0.009683415256736218, 'train_seconds': 0.21124054300889838, 'params': 301, 'diverged': False}
+mackey_glass relu 9 {'val_nrmse': 0.011656853427619827, 'test_nrmse': 0.013075535886372744, 'train_seconds': 0.24731370899826288, 'params': 301, 'diverged': False}

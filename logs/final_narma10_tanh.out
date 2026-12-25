@@ -1,0 +1,10 @@
+narma10 tanh 0 {'val_nrmse': 0.46567179108987017, 'test_nrmse': 0.4432044453844681, 'train_seconds': 0.24895676400046796, 'params': 301, 'diverged': False}
+narma10 tanh 1 {'val_nrmse': 0.4692569316520816, 'test_nrmse': 0.46575280790476564, 'train_seconds': 0.2948920009948779, 'params': 301, 'diverged': False}
+narma10 tanh 2 {'val_nrmse': 0.4180763255457404, 'test_nrmse': 0.4593986730326193, 'train_seconds': 0.3197930120077217, 'params': 301, 'diverged': False}
+narma10 tanh 3 {'val_nrmse': 0.48085050279926755, 'test_nrmse': 0.4541259639459582, 'train_seconds': 0.25963016800233163, 'params': 301, 'diverged': False}
+narma10 tanh 4 {'val_nrmse': 0.43796815928263055, 'test_nrmse': 0.435629093153873, 'train_seconds': 0.28500713799439836, 'params': 301, 'diverged': False}
+narma10 tanh 5 {'val_nrmse': 0.4323802175119007, 'test_nrmse': 0.449005391289385, 'train_seconds': 0.2945030900009442, 'params': 301, 'diverged': False}
+narma10 tanh 6 {'val_nrmse': 0.45069064626553323, 'test_nrmse': 0.4331627802511749, 'train_seconds': 0.3054301200027112, 'params': 301, 'diverged': False}
+narma10 tanh 7 {'val_nrmse': 0.44237275768589307, 'test_nrmse': 0.44539649375678253, 'train_seconds': 0.2984661810041871, 'params': 301, 'diverged': False}
+narma10 tanh 8 {'val_nrmse': 0.4480770290414733, 'test_nrmse': 0.43185301538452664, 'train_seconds': 0.26822575299593154, 'params': 301, 'diverged': False}
+narma10 tanh 9 {'val_nrmse': 0.4577609254863483, 'test_nrmse': 0.45198795882307996, 'train_seconds': 0.27435890000197105, 'params': 301, 'diverged': False}

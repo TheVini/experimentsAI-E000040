@@ -1,0 +1,10 @@
+narma10 maxplus 0 {'val_nrmse': 0.6578764876847013, 'test_nrmse': 0.6666162531922013, 'train_seconds': 0.7413458590017399, 'params': 301, 'diverged': False}
+narma10 maxplus 1 {'val_nrmse': 0.6823589882310606, 'test_nrmse': 0.714141304355321, 'train_seconds': 0.7200525219959673, 'params': 301, 'diverged': False}
+narma10 maxplus 2 {'val_nrmse': 0.6435459808745465, 'test_nrmse': 0.675821556926639, 'train_seconds': 0.7420143259951146, 'params': 301, 'diverged': False}
+narma10 maxplus 3 {'val_nrmse': 0.7416127451914503, 'test_nrmse': 0.6872281816620306, 'train_seconds': 0.7650066070054891, 'params': 301, 'diverged': False}
+narma10 maxplus 4 {'val_nrmse': 0.6890315346433414, 'test_nrmse': 0.6882719283890909, 'train_seconds': 0.6566595780022908, 'params': 301, 'diverged': False}
+narma10 maxplus 5 {'val_nrmse': 0.6690049841936306, 'test_nrmse': 0.6705768488447292, 'train_seconds': 0.6967507980007213, 'params': 301, 'diverged': False}
+narma10 maxplus 6 {'val_nrmse': 0.6862782623140332, 'test_nrmse': 0.699041465871594, 'train_seconds': 0.6403478180000093, 'params': 301, 'diverged': False}
+narma10 maxplus 7 {'val_nrmse': 0.6636018878300531, 'test_nrmse': 0.6081850576053572, 'train_seconds': 0.6387379390071146, 'params': 301, 'diverged': False}
+narma10 maxplus 8 {'val_nrmse': 0.6985313185462981, 'test_nrmse': 0.6585194159082561, 'train_seconds': 0.6473601670004427, 'params': 301, 'diverged': False}
+narma10 maxplus 9 {'val_nrmse': 0.6637826148299624, 'test_nrmse': 0.6534198433575014, 'train_seconds': 0.6486501570034306, 'params': 301, 'diverged': False}

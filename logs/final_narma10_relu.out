@@ -1,0 +1,10 @@
+narma10 relu 0 {'val_nrmse': 0.5670882404856219, 'test_nrmse': 0.5739748190066511, 'train_seconds': 0.26032208700780757, 'params': 301, 'diverged': False}
+narma10 relu 1 {'val_nrmse': 0.5827263325089822, 'test_nrmse': 0.607267545096766, 'train_seconds': 0.24270926701137796, 'params': 301, 'diverged': False}
+narma10 relu 2 {'val_nrmse': 0.544308898184166, 'test_nrmse': 0.5732357049116293, 'train_seconds': 0.2426696490001632, 'params': 301, 'diverged': False}
+narma10 relu 3 {'val_nrmse': 0.6516797180210079, 'test_nrmse': 0.5694399907810763, 'train_seconds': 0.2451256700005615, 'params': 301, 'diverged': False}
+narma10 relu 4 {'val_nrmse': 0.5910421213936772, 'test_nrmse': 0.5711120467638967, 'train_seconds': 0.22813923499779776, 'params': 301, 'diverged': False}
+narma10 relu 5 {'val_nrmse': 0.5741008702219, 'test_nrmse': 0.5580677508978749, 'train_seconds': 0.29471783799817786, 'params': 301, 'diverged': False}
+narma10 relu 6 {'val_nrmse': 0.5739873077216956, 'test_nrmse': 0.5877270870836869, 'train_seconds': 0.24137278100533877, 'params': 301, 'diverged': False}
+narma10 relu 7 {'val_nrmse': 0.6056787814808025, 'test_nrmse': 0.5442870551728841, 'train_seconds': 0.2647469590010587, 'params': 301, 'diverged': False}
+narma10 relu 8 {'val_nrmse': 0.6043042194115096, 'test_nrmse': 0.5585327051672193, 'train_seconds': 0.27983044600114226, 'params': 301, 'diverged': False}
+narma10 relu 9 {'val_nrmse': 0.5966014307666055, 'test_nrmse': 0.5947207735578672, 'train_seconds': 0.2741572829982033, 'params': 301, 'diverged': False}

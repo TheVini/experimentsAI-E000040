@@ -1,0 +1,29 @@
+# E000040. 12 random-search trials per (task, arm) with INDEPENDENT draws (own random stream); each trial run with 3 tuning seeds (reservoir initialization) on the
+# tuning sequence and scored by the mean validation nRMSE (protocol of E000018-r2). Final runs: every seed also generates a NEW sequence (data seed = base + seed);
+# if the generated sequence is not finite (NARMA-10 can overflow, as seen at data seed 107 in E000041), the data seed 500 + seed is used instead (decided now, logged).
+sampler_seed: 20261240
+n_trials: 12
+tune_seeds: [1000, 1001, 1002]
+final_data_seed_base: 100
+final_data_seed_fallback_base: 500
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+units: 300
+tasks: [narma10, mackey_glass]
+ranges:
+  rho:      {dist: uniform,    low: 0.3,    high: 1.4}
+  in_scale: {dist: loguniform, low: 0.05,   high: 2.0}
+  leak:     {dist: loguniform, low: 0.1,    high: 1.0}
+  ridge:    {dist: loguniform, low: 1.0e-9, high: 1.0e-1}
+  wscale:   {dist: loguniform, low: 0.01,   high: 2.0}
+  window:   {dist: loguniform, low: 5.0,    high: 50.0}
+  bias:     {dist: loguniform, low: 0.05,   high: 2.0}
+hyper:
+  tanh:     [rho, in_scale, leak, ridge]
+  relu:     [rho, in_scale, leak, ridge]
+  maxplus:  [wscale, in_scale, leak, ridge]
+  rf:       [window, in_scale, bias, ridge]
+arms:
+  tanh:    "leaky tanh reservoir, 300 units, ridge readout (reference)"
+  relu:    "leaky ReLU reservoir, 300 units, ridge readout"
+  maxplus: "leaky max-plus reservoir, 300 units, ridge readout (treatment)"
+  rf:      "no recurrence: 300 tanh random features of a delay window of the input, ridge readout (control)"

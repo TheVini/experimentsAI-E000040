@@ -1,0 +1,3 @@
+start 18:58Z
+tune+final exit=0 secs=49
+analyze exit=0 secs=60
